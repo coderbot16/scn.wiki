@@ -20,7 +20,12 @@ The misc file stores many global variables that are not appropriate for other pl
 
 # Part 2: Chat messages (message)
 A chat message received by the player.
-|herd_id_counter| u16           |                                                                              |
-|herd_id_counter| u16           |                                                                              |
-|herd_id_counter| u16           |                                                                              |
-|herd_id_counter| u16           |                                                                              |
+# Structure
+| Name          | Type          | Description                                                                  |
+| ------------- |---------------| -----------------------------------------------------------------------------|
+|               | u32           |                                                                              |
+|               | u32           |                                                                              |
+|               | f32           |                                                                              |
+|               | f32           |                                                                              |
+|               | f32           |                                                                              |
+|               | f32           |                                                                              |
