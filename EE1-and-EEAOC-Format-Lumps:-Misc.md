@@ -23,9 +23,8 @@ A chat message received by the player.
 # Structure
 | Name          | Type          | Description                                                                  |
 | ------------- |---------------| -----------------------------------------------------------------------------|
-|               | u32           |                                                                              |
-|               | u32           |                                                                              |
-|               | f32           |                                                                              |
-|               | f32           |                                                                              |
-|               | f32           |                                                                              |
-|               | f32           |                                                                              |
+| unknown_0     | u32           | *Unknown*                                                                    |
+| unknown_1     | u32           | *Unknown*                                                                    |
+| red           | f32_color     | Color of the chat message.                                                   |
+| sender        | latin_string  | Name of the message sender.                                                  |
+| message       | latin_string  | Content of the message.                                                      |
