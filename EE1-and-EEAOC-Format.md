@@ -105,5 +105,22 @@ Lumps store the bulk of the data and are commonly compressed. When compressed, t
 | Name          | Type          | Description                                                                  |
 | ------------- |---------------| -----------------------------------------------------------------------------|
 | version       | version       | Version of this lump, should match the header version.                       |
-| type          | u32           | Type ID of this lump                                                         |
+| type          | lump_type     | Type ID of this lump                                                         |
 | data          | array\<u8\>   | The data in this lump. It may be compressed with DCL Implode.                |
+
+# Part 2.1: Lump types enumeration (lump_type)
+A u32 representing the following enumeration.
+## Enumeration
+| Name          | Id            | Description                                                                  |
+| ------------- |---------------| -----------------------------------------------------------------------------|
+| Unknown       | 1             | *Unknown*                                                                    |
+| Seed          | 2             | A single u32 containing the seed of the scenario.                            |
+| CameraPosition| 3             | 3 f32s representing the position of the camera.                              |
+| Terrain       | 4             | The terrain of the map. *Unknown structure*                                  |
+| PlayerData    | 5             | Player-local data like the techtree, units, civilization, etc.               |
+| Triggers      | 6             | Trigger data and the current state of the scenario text.                     |
+| Misc          | 7             | Miscellaneous data that does not belong in other places.                     |
+| Unknown       | 8             | *Unknown*                                                                    |
+| GfxEffects    | 10            | All of the currently active GfxEffects.                                      |
+| Calamities    | 11            | All of the currently active Calamities.                                      |
+| Unknown       | 12            | *Unknown*                                                                    |
