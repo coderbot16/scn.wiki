@@ -76,7 +76,7 @@ Settings used initially in the scenario. These are usually overridden by values 
 | max_units     | u32           | Maximum units for the game, this is divided                                  |
 | wonders_for_victory| u32           | Number of wonders a player must own to start the victory countdown timer. |
 | ai_difficulty | u32           | Difficulty of the AI: Easy, Medium, or Hard                                  |
-| victory_allowed|bool           | Is victory attainable without triggers **Unverified**                       |
+| victory_allowed|bool           | Can victory be attained through eliminating all opposing players, or a wonder victory.|
 | lock_teams    | bool          | Can players switch thier diplomacy while in game?                            |
 | lock_speed    | bool          | Can the speed by changed while in game?                                      |
 | reveal_map    | bool          | Is the initial map revealed to all players at the start of the game?         |
