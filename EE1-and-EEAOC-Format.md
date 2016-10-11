@@ -7,7 +7,7 @@ There are two parts to a scenario: the header, and the lump data.
 | Name          | Type          | Description                                                                  |
 | ------------- |---------------| -----------------------------------------------------------------------------|
 | header        | scenario_header| Header of the scenario                                                       |
-| lumps         | stream\<lump\>  | Lumps contained in scenario (length determined from length of lump_types in |
+| lumps         | stream\<lump\>  | Lumps contained in scenario (length determined from length of lump_types in header) |
 
 # Part 1: The Header (scenario_header)
 The header stores much of the initial settings of the file when it was created, like the map size.
