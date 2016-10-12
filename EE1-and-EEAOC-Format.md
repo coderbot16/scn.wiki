@@ -119,7 +119,7 @@ A u32 representing the following enumeration.
 | Terrain       | 4             | The terrain of the map. *Unknown structure*                                  |
 | PlayerData    | 5             | Player-local data like the techtree, units, civilization, etc.               |
 | Triggers      | 6             | Trigger data and the current state of the scenario text.                     |
-| [Misc](http://www.google.com)          | 7             | Miscellaneous data that does not belong in other places.                     |
+| [Misc](EE1 and EEAOC Format Lumps: Misc)          | 7             | Miscellaneous data that does not belong in other places.                     |
 | Unknown       | 8             | *Unknown*                                                                    |
 | GfxEffects    | 10            | All of the currently active GfxEffects.                                      |
 | Calamities    | 11            | All of the currently active Calamities.                                      |
