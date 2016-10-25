@@ -60,7 +60,7 @@ A player selector is an enumeration to select players.
 |               | 4             |                                                                              |
 |               | 5             |                                                                              |
 |               | 6             |                                                                              |
-| One player    | 6+player_id   | Selects a single player, with a non-zero player id.                          |
+| Single        | 6+player_id   | Selects a single player, with a non-zero player id.                          |
 
 # Compare modes (compare_mode)
 A compare mode specifies how two values will be compared.
@@ -145,66 +145,83 @@ This condition compares a player attribute with either a literal value or a anot
 # Player Attribute enumeration (player_attr)
 This enumeration represents a player attribute.
 ## Enumeration
-| Name              | Id *unverified*| Description                                                                  |
-| ----------------- |---------------| -----------------------------------------------------------------------------|
-| any_resource      | 0             | Any resource: Expands to a comparison with all resources, combines with bitwise Or.
-| all_resources     | 1             | All resources: Expands to a comparison with all resources, combines with bitwise And.
-| stone             | 2             | The amount of stone the player has.                                          |
-| gold              | 3             | The amount of gold the player has.                                           |
-| wood              | 4             | The amount of wood the player has.                                           |
-| food              | 5             | The amount of food the player has.                                           |
-| iron              | 6             | The amount of iron the player has.                                           |
-| current_population| 7             | The current amount of 'population' the player has.                           |
-| pop_cap           | 8             | The maximum amount of 'population' the player may have at a time.            |
-| unit_count        | 9             | The actual amount of units the player has.                                   |
-| difficulty_level  | 10            | *Unknown*                                                                    |
-| variable_0        | 11            | User controlled variable: Not used outside of triggers.                      |
-| variable_1        | 12            | User controlled variable: Not used outside of triggers.                      |
-| variable_2        | 13            | User controlled variable: Not used outside of triggers.                      |
-| variable_3        | 14            | User controlled variable: Not used outside of triggers.                      |
-| variable_4        | 15            | User controlled variable: Not used outside of triggers.                      |
-| variable_5        | 16            | User controlled variable: Not used outside of triggers.                      |
-| variable_6        | 17            | User controlled variable: Not used outside of triggers.                      |
-| variable_7        | 18            | User controlled variable: Not used outside of triggers.                      |
-| variable_8        | 19            | User controlled variable: Not used outside of triggers.                      |
-| variable_9        | 20            | User controlled variable: Not used outside of triggers.                      |
-| food_sent         | 21            | Food sent by this player via tribute.                                        |
-| food_recieved     | 22            | Food recieved by this player via tribute.                                    |
-| wood_sent         | 23            | Wood sent by this player via tribute.                                        |
-| wood_recieved     | 24            | Wood recieved by this player via tribute.                                    |
-| stone_sent        | 25            | Stone sent by this player via tribute.                                       |
-| stone_recieved    | 26            | Stone recieved by this player via tribute.                                   |
-| gold_sent         | 27            | Gold sent by this player via tribute.                                        |
-| gold_recieved     | 28            | Gold recieved by this player via tribute.                                    |
-| iron_sent         | 29            | Iron sent by this player via tribute.                                        |
-| iron_recieved     | 30            | Iron recieved by this player via tribute.                                    |
-| buildings_lost    | 31            | Buildings lost by this player.                                               |
-| buildings_razed   | 32            | Amount of enemy buildings this player has destroyed.                         |
-| units_killed      | 33            | Amount of enemy units this player has killed.                                |
-| units_lost        | 34            | Units lost by this player.                                                   |
-| conversions       | 35            | Amount of units this player has converted.                                   |
-| calamities        | 36            |                                                                              |
-| food (duplicate?) | 37            | *Apparent duplicate of food*                                                 |
-| wood (duplicate?) | 38            | *Apparent duplicate of wood*                                                 |
-| gold (duplicate?) | 39            | *Apparent duplicate of gold*                                                 |
-| stone (duplicate?)| 40            | *Apparent duplicate of stone*                                                |
-| iron (duplicate?) | 41            | *Apparent duplicate of iron*                                                 |
-| epoch_reached     | 42            | The current epoch of the player.                                             |
-| army_size         | 43            |                                                                              |
-| citizen_count     | 44            |                                                                              |
-| hero_count        | 45            |                                                                              |
-| wonder_count      | 46            |                                                                              |
-| tribute_sent      | 47            | Total resources sent by this player via tribute.                             |
-| tribute_recieved  | 48            | Total resources recieved by this playre via tribute.                         |
-| research_count    | 49            |                                                                              |
-| hot_keys          | 50            | Hot keys this player has used.                                               |
-| mouse_clicks      | 51            |                                                                              |
-| stat_unused_0     | 52            | Unused statistic.                                                            |
-| stat_unused_1     | 53            | Unused statistic.                                                            |
-| tiles_explored    | 54            | Amount of tiles this player has explored.                                    |
-| stat_unused_2     | 55            | Unused statistic.                                                            |
-| stat_unused_3     | 56            | Unused statistic.                                                            |
-| stat_unused_4     | 57            | Unused statistic.                                                            |
-| stat_unused_5     | 58            | Unused statistic.                                                            |
-| stat_unused_6     | 59            | Unused statistic.                                                            |
-| stat_unused_7     | 60            | Unused statistic.                                                            |
+| Name              | Id   | Type             | Description                                                                  |
+| ----------------- |------|------------------| -----------------------------------------------------------------------------|
+| any_resource      | 0   ?| MultiVar         | Any resource: Expands to a comparison with all resources, combines with bitwise Or.
+| all_resources     | 1   ?| MultiVar         | All resources: Expands to a comparison with all resources, combines with bitwise And.
+| stone             | 2   ?| Var              | The amount of stone the player has.                                          |
+| gold              | 3   ?| Var              | The amount of gold the player has.                                           |
+| wood              | 4   ?| Var              | The amount of wood the player has.                                           |
+| food              | 5   ?| Var              | The amount of food the player has.                                           |
+| iron              | 6   ?| Var              | The amount of iron the player has.                                           |
+| current_population| 7   ?|                  | The current amount of 'population' the player has.                           |
+| pop_cap           | 8   ?|                  | The maximum amount of 'population' the player may have at a time.            |
+| unit_count        | 9   ?|                  | The actual amount of units the player has.                                   |
+| difficulty_level  | 10  ?|                  | *Unknown*                                                                    |
+| variable_0        | 11  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_1        | 12  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_2        | 13  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_3        | 14  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_4        | 15  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_5        | 16  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_6        | 17  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_7        | 18  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_8        | 19  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| variable_9        | 20  ?|                  | User controlled variable: Not used outside of triggers.                      |
+| food_sent         | 21  ?|                  | Food sent by this player via tribute.                                        |
+| food_recieved     | 22  ?|                  | Food recieved by this player via tribute.                                    |
+| wood_sent         | 23  ?|                  | Wood sent by this player via tribute.                                        |
+| wood_recieved     | 24  ?|                  | Wood recieved by this player via tribute.                                    |
+| stone_sent        | 25  ?|                  | Stone sent by this player via tribute.                                       |
+| stone_recieved    | 26  ?|                  | Stone recieved by this player via tribute.                                   |
+| gold_sent         | 27  ?|                  | Gold sent by this player via tribute.                                        |
+| gold_recieved     | 28  ?|                  | Gold recieved by this player via tribute.                                    |
+| iron_sent         | 29  ?|                  | Iron sent by this player via tribute.                                        |
+| iron_recieved     | 30  ?|                  | Iron recieved by this player via tribute.                                    |
+| buildings_lost    | 31  ?| Statistic 1      | Buildings lost by this player.                                               |
+| buildings_razed   | 32  ?| Statistic 2      | Amount of enemy buildings this player has destroyed.                         |
+| units_killed      | 33  ?| Statistic 3      | Amount of enemy units this player has killed.                                |
+| units_lost        | 34  ?| Statistic 4      | Units lost by this player.                                                   |
+| conversions       | 35  ?| Statistic 5      | Amount of units this player has converted.                                   |
+| calamities        | 36  ?| Statistic 6      | Amount of calamities this player has cast.                                   |
+| food_collected    | 37  ?| Statistic 7      | Amount of food collected by this player.                                     |
+| wood_collected    | 38  ?| Statistic 8      | Amount of wood collected by this player.                                     |
+| gold_collected    | 39  ?| Statistic 9      | Amount of gold collected by this player.                                     |
+| stone_collected   | 40  ?| Statistic 10     | Amount of stone collected by this player.                                    |
+| iron_collected    | 41  ?| Statistic 11     | Amount of iron collected by this player.                                     |
+| epoch_reached     | 42  ?| Statistic 12     | The current epoch of the player.                                             |
+| army_size         | 43  ?| Statistic 13     | Amount of military units the player has.                                     |
+| citizen_count     | 44  ?| Statistic 14     | Amount of citizens the player has.                                           |
+| hero_count        | 45  ?| Statistic 15     | Amount of heroes the player has.                                             |
+| wonder_count      | 46  ?| Statistic 16     | Amount of wonders the player has.                                            |
+| tribute_sent      | 47  ?| Statistic 17     | Total resources sent by this player via tribute.                             |
+| tribute_recieved  | 48  ?| Statistic 18     | Total resources recieved by this playre via tribute.                         |
+| research_count    | 49  ?| Statistic 19     | How many technologies this player has researched.                            |
+| hot_keys_pressed  | 50  ?| Statistic 20     | Hot keys this player has used.                                               |
+| mouse_clicks      | 51  ?| Statistic 21     | Amount of times this player has clicked thier mouse.                         |
+| research_available| 52  ?| Statistic 22     | *Unknown*                                                                    |
+| total_population  | 53  ?| Statistic 23     | Unused statistic.                                                            |
+| tiles_explored    | 54  ?| Statistic 24     | Amount of tiles this player has explored.                                    |
+| stat_unused_1     | 55  ?| Statistic 25     | Unused statistic.                                                            |
+| stat_unused_2     | 56   | Statistic 26     | Unused statistic.                                                            |
+| stat_unused_3     | 57   | Statistic 27     | Unused statistic.                                                            |
+| stat_unused_4     | 58   | Statistic 28     | Unused statistic.                                                            |
+| stat_unused_5     | 59   | Statistic 29     | Unused statistic.                                                            |
+| stat_unused_6     | 60   | Statistic 30     | Unused statistic.                                                            |
+
+# Player technology condition (condition_player_tech)
+Tests if a player has a technology. Returns true if the player has the technology enabled.
+## Structure
+| Name          | Condition name  | Type          | Description                                                                  |
+| ------------- |-----------------|---------------| -----------------------------------------------------------------------------|
+| player        | player          |player_selector| Id of the player to be tested for technology.                                |
+| technology    | technology      | u32           | Technology id from dbtechtree.                                               |
+
+# Trigger attribute condition (condition_trigger_attr)
+Tests the state of a trigger. *Investiage*
+## Structure
+| Name          | Condition name  | Type          | Description                                                                  |
+| ------------- |-----------------|---------------| -----------------------------------------------------------------------------|
+| trigger       | trigger_id      | u32           | Id of the trigger.                                                           |
+| on            | trigger_on      | bool          | Test whether the trigger is in the ON state? *Investigate*                   |
+| fired         | trigger_fired   | bool          | Test whether the trigger is in the FIRED state? *Investigate*                |
