@@ -19,7 +19,7 @@ A trigger connects conditions and effects together. Triggers are evaluated in th
 | effects            | array\<effect_binding\>   | List of links to effects.                                                    |
 
 # Chaining
-When a chain of conditions such as ```AlwaysTrue And NOT(AlwaysTrue) Or AlwaysTrue``` is evaluated, its is represented in the C language as (true & !true) | true.
+When a chain of conditions such as ```AlwaysTrue And NOT(AlwaysTrue) Or AlwaysTrue``` is evaluated, it is represented in C-like languages as ```(true & !true) | true```.
 All elements connected with And are grouped together, then the groups are separated with Or, and finally End signals the end of the chain.
 ## Chain Types (chain_type)
 A u32 representing the following enumeration:
@@ -27,8 +27,8 @@ A u32 representing the following enumeration:
 | Name          | Id            | Description                                                                                                                                  |
 | ------------- |---------------| -------------------------------------------------------------------------------------------------------------------------------------------- |
 | End           | 0             | Highest priority - terminates the chain.                                                                                                     |
-| And           | 1             | Second priority - Conditions are grouped and results of evaluation is combined with bitwise AND. For effects, evaluates them in order.       |
-| Or            | 2             | Last priority - results of evaluating groups is combined with bitwise OR. For effects, selects one group of effects to be evaluated randomly.|
+| And           | 1             | Second priority - Conditions are grouped and results of evaluation is combined with logical AND. For effects, evaluates them in order.       |
+| Or            | 2             | Last priority - results of evaluating groups is combined with logical OR. For effects, selects one group of effects to be evaluated randomly.|
 
 # Condition bindings (condition_binding)
 A condition binding contains the neccesary information to connect a condition with a trigger. It also specifies how this condition interacts with other conditions of the trigger.
@@ -54,12 +54,12 @@ A player selector is an enumeration to select players.
 | Name          | Id            | Description                                                                  |
 | ------------- |---------------| -----------------------------------------------------------------------------|
 |               | 0             |                                                                              |
-|               | 1             |                                                                              |
-|               | 2             |                                                                              |
-|               | 3             |                                                                              |
-|               | 4             |                                                                              |
+| AnyHuman      | 1             | Selects any human player (non-AI)                                            |
+| AnyComputer   | 2             | Selects any non-human player (AI)                                            |
+| AllHuman      | 3             | Selects all human players (non-AI)                                           |
+| AllComputer   | 4             | Selects all non-human players (AI)                                           |
 |               | 5             |                                                                              |
-|               | 6             |                                                                              |
+| NotWorld      | 6             | Selects any non world player (human and AI)                                  |
 | Single        | 6+player_id   | Selects a single player, with a non-zero player id.                          |
 
 # Compare modes (compare_mode)
@@ -147,8 +147,8 @@ This enumeration represents a player attribute.
 ## Enumeration
 | Name              | Id   | Type             | Description                                                                  |
 | ----------------- |------|------------------| -----------------------------------------------------------------------------|
-| any_resource      | 0   ?| MultiVar         | Any resource: Expands to a comparison with all resources, combines with bitwise Or.
-| all_resources     | 1   ?| MultiVar         | All resources: Expands to a comparison with all resources, combines with bitwise And.
+| any_resource      | 0   ?| MultiVar         | Any resource: Expands to a comparison with all resources, combines with logical Or.|
+| all_resources     | 1   ?| MultiVar         | All resources: Expands to a comparison with all resources, combines with logical And.|
 | stone             | 2   ?| Var              | The amount of stone the player has.                                          |
 | gold              | 3   ?| Var              | The amount of gold the player has.                                           |
 | wood              | 4   ?| Var              | The amount of wood the player has.                                           |
@@ -200,7 +200,7 @@ This enumeration represents a player attribute.
 | hot_keys_pressed  | 50  ?| Statistic 20     | Hot keys this player has used.                                               |
 | mouse_clicks      | 51  ?| Statistic 21     | Amount of times this player has clicked thier mouse.                         |
 | research_available| 52  ?| Statistic 22     | *Unknown*                                                                    |
-| total_population  | 53  ?| Statistic 23     | Unused statistic.                                                            |
+| total_population  | 53  ?| Statistic 23     | Total population of the player (citizens, heroes, army, etc.)                |
 | tiles_explored    | 54  ?| Statistic 24     | Amount of tiles this player has explored.                                    |
 | stat_unused_1     | 55  ?| Statistic 25     | Unused statistic.                                                            |
 | stat_unused_2     | 56   | Statistic 26     | Unused statistic.                                                            |
