@@ -13,7 +13,7 @@ A trigger connects conditions and effects together. Triggers are evaluated in th
 | fired              | bool                      | Has this trigger fired?                                                      |
 | active_in_cinematic| bool                      | Is this trigger evaluated in cinematics?                                     |
 | conditions_true_for| u32                       | How many seconds must the conditions be true for the trigger to fire?        |
-| seconds_true       | u32                       | How many seconds have the conditions been true for?                          |
+| seconds_true       | u32                       | How many seconds have the conditions been true for? (incremented every game second)|
 | id                 | u32                       | Unique id of this trigger.                                                   |
 | conditions         | array\<condition_binding\>| List of links to conditions.                                                 |
 | effects            | array\<effect_binding\>   | List of links to effects.                                                    |
@@ -49,21 +49,21 @@ An effect binding contains the information to connect an effect with the trigger
 | effect        | u32           | Id of the effect to be used.                                                 |
 
 # Player selectors (player_selector)
-A player selector is an enumeration to select players.
+A player selector is an enumeration to select players. The behavior is different for different types of consumers. For example, player attribute comparisons use Any to do multiple comparisons to be combined with logical Or. Likewise, they use All to do multiple comparisons and combine them with logical And.
 ## Enumeration
 | Name          | Id            | Description                                                                  |
 | ------------- |---------------| -----------------------------------------------------------------------------|
-|               | 0             |                                                                              |
+| *Unknown*     | 0             | *Never used*                                                                 |
 | AnyHuman      | 1             | Selects any human player (non-AI)                                            |
 | AnyComputer   | 2             | Selects any non-human player (AI)                                            |
 | AllHuman      | 3             | Selects all human players (non-AI)                                           |
 | AllComputer   | 4             | Selects all non-human players (AI)                                           |
-|               | 5             |                                                                              |
+| *Unknown*     | 5             | *Never used*                                                                 |
 | NotWorld      | 6             | Selects any non world player (human and AI)                                  |
 | Single        | 6+player_id   | Selects a single player, with a non-zero player id.                          |
 
 # Compare modes (compare_mode)
-A compare mode specifies how two values will be compared.
+A compare mode specifies how two values will be compared. Assuming ```a``` is the first value and ```b``` is the second value, the expression in Expression represents how it looks in C-like languages.
 ## Enumeration
 | Name          | Id            | Expression   | Description                                                         |
 | ------------- |---------------| ------------ |-------------------------------------------------------------------- |
@@ -143,7 +143,7 @@ This condition compares a player attribute with either a literal value or a anot
 | use_other_attr| use_other_attr  | bool          | If true, then the value of the attribute named by ```other_attribute``` will be used instead of ```amount```. Otherwise, amount is used.|
 
 # Player Attribute enumeration (player_attr)
-This enumeration represents a player attribute.
+This enumeration represents a player attribute. A question mark signifies that the id number has not been verified yet.
 ## Enumeration
 | Name              | Id   | Type             | Description                                                                  |
 | ----------------- |------|------------------| -----------------------------------------------------------------------------|
@@ -225,3 +225,31 @@ Tests the state of a trigger. *Investiage*
 | trigger       | trigger_id      | u32           | Id of the trigger.                                                           |
 | on            | trigger_on      | bool          | Test whether the trigger is in the ON state? *Investigate*                   |
 | fired         | trigger_fired   | bool          | Test whether the trigger is in the FIRED state? *Investigate*                |
+
+# Player diplomacy condition (condition_player_diplomacy)
+Tests if a player is allies or enemies with another player.
+## Structure
+| Name          | Condition name  | Type          | Description                                                                  |
+| ------------- |-----------------|---------------| -----------------------------------------------------------------------------|
+| player        | player          |player_selector| The first player for testing.                                                |
+| other_player  | other_player    |player_selector| The second player for testing.                                               |
+| enemies       | enemies         | bool          | Are the players being tested for being allies or enemies?                    |
+
+# Game Attribute condition (condition_game_attribute)
+Tests against global game attributes. If multiple attributes are tested against, they are combined with logical And.
+## Structure
+| Name             | Condition name   | Type          | Description                                                                  |
+| ---------------- |------------------|---------------| -----------------------------------------------------------------------------|
+| elapsed_time_min | elapsed_time_min | u32           | Minimum value of the elapsed game time in game seconds (inclusive).          |
+| elapsed_time_max | elapsed_time_max | u32           | Maximum value of the elapsed game time in game seconds (exclusive).          |
+| hour_least       | hour_least       | u32           | Minimum value of the hour (0-24). Represents the range (hour_least..24).     |
+| difficulty_level | difficulty_level | u32           | Difficulty level of the game.                                                |
+|use_difficulty_level|use_difficulty_level| bool      | Is the difficulty level is used in the comparison?                           |
+| use_elapsed_time | use_elapsed_time | bool          | Is the elapsed time (min and max) used in the comparison?                    |
+| use_hour_least   | use_hour_least   | bool          | Is the hour least value used in the comparison?                              |
+
+# Chat Message Contains condition (condition_chat_message_contains)
+Tests if a chat message contains the specified text. The text is a literal string and is *not* a regex. Note: This condition is only true for the instant the chat message is sent, and therefore when used with "Conditions True For" will likely never work.
+| Name          | Condition name  | Type          | Description                                                                  |
+| ------------- |-----------------|---------------| -----------------------------------------------------------------------------|
+| text          | contains        | latin_string  | The literal text to be compared against a chat message.                      |
