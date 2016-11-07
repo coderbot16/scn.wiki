@@ -250,6 +250,16 @@ Tests against global game attributes. If multiple attributes are tested against,
 
 # Chat Message Contains condition (condition_chat_message_contains)
 Tests if a chat message contains the specified text. The text is a literal string and is *not* a regex. Note: This condition is only true for the instant the chat message is sent, and therefore when used with "Conditions True For" will likely never work.
+## Structure
 | Name          | Condition name  | Type          | Description                                                                  |
 | ------------- |-----------------|---------------| -----------------------------------------------------------------------------|
 | text          | contains        | latin_string  | The literal text to be compared against a chat message.                      |
+
+# Effects
+TODO
+
+# Selectors (Objects)
+TODO
+
+# Areas
+TODO
